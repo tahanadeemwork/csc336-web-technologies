@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 3 - Drill 2: Live Search</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 40px;
+      }
+
+      input {
+        font-size: 18px;
+        padding: 8px;
+        width: 300px;
+      }
+
+      li {
+        font-size: 18px;
+        margin: 6px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Live Search</h1>
+
+    <input type="text" id="searchBox" placeholder="Search products..." />
+
+    <ul id="productList">
+      <li>Linen Camp Shirt</li>
+      <li>Textured Knit Polo</li>
+      <li>Essential Roll Neck</li>
+      <li>Pleated Wide Trousers</li>
+      <li>Cotton Baseball Cap</li>
+      <li>Printed Sleeveless Vest</li>
+      <li>Herringbone Cropped Pants</li>
+      <li>Leather Derby Shoes</li>
+      <li>Canvas Tote Bag</li>
+      <li>Wool Winter Scarf</li>
+    </ul>
+
+    <script>
+      const searchBox = document.getElementById("searchBox");
+      const items = document.querySelectorAll("#productList li");
+
+      searchBox.addEventListener("input", function () {
+        const text = searchBox.value.toLowerCase();
+
+        items.forEach(function (item) {
+          const name = item.textContent.toLowerCase();
+
+          if (name.includes(text)) {
+            item.style.display = "list-item";
+          } else {
+            item.style.display = "none";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

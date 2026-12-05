@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 3 - Drill 1: Quantity Stepper</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 40px;
+      }
+
+      button {
+        font-size: 20px;
+        width: 40px;
+        height: 40px;
+      }
+
+      #quantity {
+        display: inline-block;
+        min-width: 40px;
+        text-align: center;
+        font-size: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Quantity Stepper</h1>
+    <p>Linen Camp Shirt</p>
+
+    <button id="minus">-</button>
+    <span id="quantity">1</span>
+    <button id="plus">+</button>
+
+    <script>
+      let quantity = 1;
+
+      const quantityText = document.getElementById("quantity");
+      const plusButton = document.getElementById("plus");
+      const minusButton = document.getElementById("minus");
+
+      plusButton.addEventListener("click", function () {
+        quantity = quantity + 1;
+        quantityText.textContent = quantity;
+      });
+
+      minusButton.addEventListener("click", function () {
+        if (quantity > 1) {
+          quantity = quantity - 1;
+          quantityText.textContent = quantity;
+        }
+      });
+    </script>
+  </body>
+</html>

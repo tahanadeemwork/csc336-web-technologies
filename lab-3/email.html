@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 3 - Drill 3: Email Check</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 40px;
+      }
+
+      input {
+        font-size: 18px;
+        padding: 8px;
+        width: 300px;
+      }
+
+      #message {
+        font-size: 18px;
+        margin-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Email Check</h1>
+
+    <label for="email">Email address</label><br />
+    <input type="text" id="email" placeholder="you@example.com" />
+    <p id="message"></p>
+
+    <script>
+      const emailBox = document.getElementById("email");
+      const message = document.getElementById("message");
+
+      // text, then @, then text, then a dot, then text. No spaces allowed.
+      const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      emailBox.addEventListener("input", function () {
+        const value = emailBox.value;
+
+        if (value === "") {
+          message.textContent = "";
+        } else if (pattern.test(value)) {
+          message.textContent = "\u2713 Valid email";
+          message.style.color = "green";
+        } else {
+          message.textContent = "\u2717 Invalid email address";
+          message.style.color = "red";
+        }
+      });
+    </script>
+  </body>
+</html>
