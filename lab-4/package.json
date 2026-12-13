@@ -1,0 +1,15 @@
+{
+  "name": "lab-4-first-api",
+  "version": "1.0.0",
+  "description": "Lab 4: first API endpoint with Express and MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "seed": "node seed.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "mongodb": "^6.10.0"
+  }
+}

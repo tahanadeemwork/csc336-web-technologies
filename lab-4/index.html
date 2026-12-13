@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 4 - Products from the API</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 40px;
+      }
+
+      li {
+        font-size: 18px;
+        margin: 6px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Products from the API</h1>
+    <p id="message">Loading...</p>
+    <ul id="productList"></ul>
+
+    <script>
+      const message = document.getElementById("message");
+      const list = document.getElementById("productList");
+
+      async function loadProducts() {
+        try {
+          const response = await fetch("http://localhost:3000/api/products");
+          const products = await response.json();
+
+          list.innerHTML = products
+            .map(function (product) {
+              return `<li>${product.name} - Rs. ${product.price} (${product.category})</li>`;
+            })
+            .join("");
+
+          message.textContent = products.length + " products loaded from MongoDB";
+        } catch (error) {
+          message.textContent = "Could not reach the server. Is it running?";
+        }
+      }
+
+      loadProducts();
+    </script>
+  </body>
+</html>
