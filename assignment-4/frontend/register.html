@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - NOIR</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="announcement bg-black text-white text-center py-2">
+      FREE SHIPPING ON ORDERS ABOVE RS. 2500
+    </div>
+
+    <!-- Navbar (Bootstrap) -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom">
+      <div class="container">
+        <a class="navbar-brand brand" href="index.html">NOIR</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Woman</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Man</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Shoes</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Accessories</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Clearance</a>
+            </li>
+          </ul>
+          <div id="accountLinks" class="d-flex gap-3 me-lg-4"></div>
+          <a class="nav-link" href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-6">
+          <h1 class="section-title mb-4">REGISTER</h1>
+
+          <p id="successMessage" class="alert alert-success d-none">
+            Account created. <a href="login.html">Log in now</a>
+          </p>
+          <p id="errorMessage" class="alert alert-danger d-none"></p>
+
+          <form id="registerForm" novalidate>
+            <div class="mb-3">
+              <label for="name" class="form-label">Full name</label>
+              <input type="text" id="name" name="name" class="form-control" autocomplete="name" />
+              <div class="invalid-feedback">
+                Enter your full name (letters and spaces only, at least 3 letters).
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" id="email" name="email" class="form-control" autocomplete="email" />
+              <div class="invalid-feedback">
+                Enter a valid email address, like name@example.com.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input type="password" id="password" name="password" class="form-control" autocomplete="new-password" />
+              <div class="invalid-feedback">
+                The password must be at least 6 characters.
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-dark w-100">CREATE ACCOUNT</button>
+          </form>
+
+          <p class="mt-3">
+            Already have an account? <a href="login.html">Login here</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer (same on both pages) -->
+    <footer class="border-top mt-5 pt-5 pb-4">
+      <div class="container">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
+          <div class="col">
+            <h4 class="footer-heading">Company</h4>
+            <ul class="list-unstyled">
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4 class="footer-heading">Help</h4>
+            <ul class="list-unstyled">
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Returns / Exchanges</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="col">
+            <h4 class="footer-heading">Sign Up and Save</h4>
+            <input
+              type="email"
+              id="newsletterEmail"
+              name="newsletterEmail"
+              class="form-control mb-2"
+              placeholder="Enter your email"
+              aria-label="Email address"
+              autocomplete="email"
+            />
+            <button type="button" class="btn btn-dark btn-sm">Join</button>
+          </div>
+          <div class="col">
+            <h4 class="footer-heading">Customer Service</h4>
+            <p class="mb-1">Email: support@noir.example</p>
+            <p class="mb-1">09:00 AM to 09:00 PM</p>
+            <p class="mb-0">Monday - Saturday</p>
+          </div>
+        </div>
+        <p class="text-center text-secondary mt-4 mb-0">
+          &copy; 2026 NOIR. CSC336 Assignment 4.
+        </p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="register.js"></script>
+  </body>
+</html>

@@ -1,0 +1,201 @@
+/* Custom styles on top of Bootstrap.
+   Bootstrap does the grid, navbar and buttons;
+   this file adds the black-and-white look. */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111111;
+}
+
+a {
+  color: #111111;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Announcement bar */
+.announcement {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* Navbar brand */
+.brand {
+  font-size: 28px;
+  letter-spacing: 6px;
+}
+
+/* Hero banner */
+.hero {
+  background-color: #1a1a1a;
+  padding: 60px 16px;
+}
+
+.hero-title {
+  font-size: 28px;
+  letter-spacing: 4px;
+}
+
+/* Headings and product text */
+.section-title {
+  font-size: 18px;
+  letter-spacing: 4px;
+}
+
+.product-name {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.price {
+  font-size: 14px;
+  color: #555555;
+}
+
+.product-title {
+  font-size: 26px;
+  letter-spacing: 3px;
+}
+
+.info-heading {
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border-top: 1px solid #cccccc;
+  padding-top: 12px;
+}
+
+/* Footer */
+.footer-heading {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+/* Square buttons to match the style */
+.btn {
+  border-radius: 0;
+}
+
+/* Tablet and larger screens: bigger hero text */
+@media (min-width: 768px) {
+  .hero {
+    padding: 100px 16px;
+  }
+
+  .hero-title {
+    font-size: 48px;
+  }
+}
+
+/* ---------- Task 1: CSS-only category filter ---------- */
+/* Accent colour: H = 63, so hsl(63, 70%, 45%) */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.filters input {
+  accent-color: hsl(63, 70%, 45%);
+}
+
+.filters label {
+  padding: 6px 16px;
+  border: 1px solid #999999;
+  cursor: pointer;
+}
+
+/* The selected filter looks selected */
+.filters input:checked + label {
+  background-color: hsl(63, 70%, 45%);
+  border-color: hsl(63, 70%, 45%);
+  color: #111111;
+  font-weight: bold;
+}
+
+/* When a category is checked, hide every card that does not have that class.
+   The hidden column disappears completely, so no gaps are left in the grid. */
+main:has(#cat-tops:checked) .col:not(.tops) {
+  display: none;
+}
+
+main:has(#cat-bottoms:checked) .col:not(.bottoms) {
+  display: none;
+}
+
+main:has(#cat-accessories:checked) .col:not(.accessories) {
+  display: none;
+}
+
+/* ---------- Task 2: product page layout with CSS Grid ---------- */
+/* BP = 600 + 9 = 609px, sticky offset = (9 mod 40) + 70 = 79px */
+
+/* Below 609px: one column, stacked: image, details, description */
+.product-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "image"
+    "details"
+    "description";
+  gap: 24px;
+}
+
+.product-image {
+  grid-area: image;
+}
+
+.product-details {
+  grid-area: details;
+}
+
+.details-box {
+  border: 1px solid #dddddd;
+  padding: 24px;
+  background-color: #ffffff;
+}
+
+.product-description {
+  grid-area: description;
+}
+
+/* From 609px and wider: image and details side by side,
+   description full width underneath. The details box is sticky. */
+@media (min-width: 609px) {
+  .product-layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "image details"
+      "description description";
+  }
+
+  /* The sticky box lives inside .product-details, which is as tall as the
+     image row, so the box stops at the bottom of that row and never
+     covers the description. */
+  .details-box {
+    position: sticky;
+    top: 79px;
+  }
+}
+
+/* ---------- Task 3: Premium label added by script.js ---------- */
+.premium-label {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 8px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background-color: hsl(63, 70%, 45%);
+  color: #111111;
+}
+

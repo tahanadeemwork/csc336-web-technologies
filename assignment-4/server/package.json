@@ -1,0 +1,16 @@
+{
+  "name": "noir-server",
+  "version": "1.0.0",
+  "description": "Assignment 4: NOIR backend with Express and MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "seed": "node seed.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.10.0"
+  }
+}
