@@ -10,20 +10,27 @@
 ## How to run
 
 1. Start MongoDB (on Windows the "MongoDB Server" service).
-2. In this `server` folder:
+2. In this `server` folder, make a private environment file from the example:
+   ```
+   Copy-Item .env.example .env
+   ```
+   Edit `.env` with your own `JWT_SECRET` and, if needed, your MongoDB connection string.
+   Do not commit `.env`; it is ignored by Git. `.env.example` contains placeholders only.
+3. Install dependencies and start the application from this `server` folder:
    ```
    npm install
-   node seed.js
-   node server.js
+   npm run seed
+   npm start
    ```
-3. Open **http://localhost:3000**. The server also serves the website from the `../frontend` folder, so there is nothing else to start.
+   `npm run seed` replaces the contents of the `products` collection, so run it only when you want to reseed that collection.
+4. Open **http://localhost:3000**. The server also serves the website from the `../frontend` folder, so there is nothing else to start.
 
-## Settings (optional environment variables)
+## Settings
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `MONGO_URL` | `mongodb://127.0.0.1:27017` | where MongoDB is running (use your Atlas string for a cloud database) |
-| `JWT_SECRET` | `noir-secret-for-coursework` | secret used to sign the login tokens |
+| `JWT_SECRET` | Required | private secret used to sign the login tokens |
 | `PORT` | `3000` | port of the server |
 
 ## API
