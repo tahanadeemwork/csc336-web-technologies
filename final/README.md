@@ -64,6 +64,27 @@ The images under `screenshots/reference/` are now captures of this final app (ho
 - `views/errors/404.ejs`, `views/errors/500.ejs`
 - `screenshots/reference/listing-page.png`, `screenshots/reference/product-page.png`
 - Added `screenshots/reference/cart-page.png`, `screenshots/reference/product-not-found.png`, and `screenshots/reference/page-not-found.png`.
+- `screenshots/evidence/task1-home.png`
+- `screenshots/evidence/task1-home-more-products.png`
+- `screenshots/evidence/task1-product-details.png`
+- `screenshots/evidence/task2-mongo-products.png`
+- `screenshots/evidence/task3-empty-products.png`
+- `screenshots/evidence/task3-product-404.png`
+- `screenshots/evidence/task3-unknown-url-404.png`
+- `screenshots/evidence/task4-add-cart-success.png`
+- `screenshots/evidence/task4-quantity-limit-error.png`
+- `screenshots/evidence/task5-empty-cart.png`
+- `screenshots/evidence/task5-below-threshold.png`
+- `screenshots/evidence/task5-free-at-900.png`
+- `screenshots/evidence/task6-cart-updated.png`
+- `screenshots/evidence/task6-cart-actions.png`
+- `screenshots/evidence/task6-zero-quantity-removal.png`
+- `screenshots/evidence/task6-deleted-product-cleanup.png`
+- `screenshots/evidence/task6-cart-cleared.png`
+- `screenshots/evidence/task6-cart-remove.png`
+- `screenshots/evidence/task7-cart-badge-flash.png`
+- `screenshots/evidence/task7-cart-count-badge.png`
+- `FA24-BCS-109-final.pdf`
 - Removed the copied static `index.html` and `product.html`, and obsolete reference screenshots for the cart drawer and checkout.
 
 ## AI tools used
