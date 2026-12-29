@@ -3,7 +3,11 @@ require("dotenv").config();
 const express = require("express");
 const path = require("path");
 const mongoose = require("mongoose");
+const session = require("express-session");
+const flash = require("connect-flash");
 const productsRouter = require("./routes/products");
+const cartRouter = require("./routes/cart");
+const { FREE_SHIPPING_THRESHOLD } = require("./config/shop");
 
 const app = express();
 
@@ -12,7 +16,31 @@ app.set("views", path.join(__dirname, "views"));
 
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: false }));
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      sameSite: "lax",
+      maxAge: 60 * 60 * 1000,
+    },
+  })
+);
+app.use(flash());
+app.use(function (req, res, next) {
+  const cart = Array.isArray(req.session.cart) ? req.session.cart : [];
+  res.locals.cartCount = cart.reduce(function (total, item) {
+    return total + (Number.isSafeInteger(item.qty) && item.qty > 0 ? item.qty : 0);
+  }, 0);
+  res.locals.successMessages = req.flash("success");
+  res.locals.errorMessages = req.flash("error");
+  res.locals.freeShippingThreshold = FREE_SHIPPING_THRESHOLD;
+  next();
+});
 app.use("/", productsRouter);
+app.use("/", cartRouter);
 
 app.use(function (req, res) {
   res.status(404).render("errors/404", { message: "Page not found" });
@@ -27,6 +55,12 @@ app.use(function (error, req, res, next) {
 });
 
 async function start() {
+  if (!process.env.SESSION_SECRET) {
+    console.error("Session configuration failed: SESSION_SECRET is not set");
+    process.exitCode = 1;
+    return;
+  }
+
   try {
     if (!process.env.MONGO_URI) {
       throw new Error("MONGO_URI is not set");

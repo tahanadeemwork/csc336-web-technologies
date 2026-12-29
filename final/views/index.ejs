@@ -36,7 +36,11 @@
                   <% } else { %>
                     <p class="price">Rs. <%= product.price.toFixed(2) %></p>
                   <% } %>
-                  <button type="button" class="btn btn-outline-dark btn-sm w-100">ADD TO CART</button>
+                  <form action="/cart/add/<%= product._id %>" method="post">
+                    <input type="hidden" name="qty" value="1" />
+                    <input type="hidden" name="returnTo" value="/" />
+                    <button type="submit" class="btn btn-outline-dark btn-sm w-100">ADD TO CART</button>
+                  </form>
                 </div>
               </div>
             </div>

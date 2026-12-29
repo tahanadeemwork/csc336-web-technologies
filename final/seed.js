@@ -2,9 +2,8 @@ require("dotenv").config();
 
 const mongoose = require("mongoose");
 const Product = require("./models/Product");
-
-const N = 9;
-const P = (N % 5) + 8;
+const { PRODUCT_COUNT } = require("./config/shop");
+const P = PRODUCT_COUNT;
 
 const products = [
   {

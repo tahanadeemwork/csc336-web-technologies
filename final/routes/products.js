@@ -1,5 +1,6 @@
 const express = require("express");
 const Product = require("../models/Product");
+const { MAX_PRODUCT_QUANTITY } = require("../config/shop");
 
 const router = express.Router();
 
@@ -27,7 +28,10 @@ router.get("/products/:id", async function (req, res, next) {
       });
     }
 
-    res.render("product", { product: product });
+    res.render("product", {
+      product: product,
+      maxProductQuantity: MAX_PRODUCT_QUANTITY,
+    });
   } catch (error) {
     next(error);
   }
