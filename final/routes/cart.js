@@ -1,8 +1,69 @@
 const express = require("express");
 const Product = require("../models/Product");
-const { MAX_PRODUCT_QUANTITY } = require("../config/shop");
+const {
+  FREE_SHIPPING_THRESHOLD,
+  MAX_PRODUCT_QUANTITY,
+} = require("../config/shop");
 
 const router = express.Router();
+
+router.get("/cart", async function (req, res, next) {
+  try {
+    const storedCart = Array.isArray(req.session.cart) ? req.session.cart : [];
+    const validEntries = storedCart.filter(function (item) {
+      return (
+        item &&
+        /^[0-9a-fA-F]{24}$/.test(item.productId) &&
+        Number.isSafeInteger(item.qty) &&
+        item.qty > 0
+      );
+    });
+    const products = await Product.find({
+      _id: { $in: validEntries.map(function (item) { return item.productId; }) },
+    });
+    const productsById = new Map(
+      products.map(function (product) {
+        return [product._id.toString(), product];
+      })
+    );
+    const validCart = validEntries.filter(function (item) {
+      return productsById.has(item.productId);
+    });
+
+    if (validCart.length !== storedCart.length) {
+      req.flash("error", "Unavailable cart items were removed.");
+    }
+
+    req.session.cart = validCart;
+    res.locals.cartCount = validCart.reduce(function (total, item) {
+      return total + item.qty;
+    }, 0);
+    const items = validCart.map(function (item) {
+      const product = productsById.get(item.productId);
+      return {
+        product: product,
+        qty: item.qty,
+        lineTotal: product.price * item.qty,
+      };
+    });
+    const subtotal = items.reduce(function (total, item) {
+      return total + item.lineTotal;
+    }, 0);
+    const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : 200;
+    const grandTotal = subtotal + shipping;
+
+    res.render("cart", {
+      items: items,
+      subtotal: subtotal,
+      shipping: shipping,
+      grandTotal: grandTotal,
+      freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
+      amountToFreeShipping: Math.max(FREE_SHIPPING_THRESHOLD - subtotal, 0),
+    });
+  } catch (error) {
+    next(error);
+  }
+});
 
 function safeReturnTo(value, fallback) {
   if (

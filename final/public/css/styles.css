@@ -87,6 +87,16 @@ a:hover {
   min-height: 35vh;
 }
 
+.cart-product-image {
+  width: 72px;
+  height: 88px;
+  object-fit: cover;
+}
+
+.cart-totals {
+  max-width: 360px;
+}
+
 /* Tablet and larger screens: bigger hero text */
 @media (min-width: 768px) {
   .hero {
