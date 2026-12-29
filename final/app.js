@@ -7,7 +7,10 @@ const session = require("express-session");
 const flash = require("connect-flash");
 const productsRouter = require("./routes/products");
 const cartRouter = require("./routes/cart");
-const { FREE_SHIPPING_THRESHOLD } = require("./config/shop");
+const {
+  FREE_SHIPPING_THRESHOLD,
+  MAX_PRODUCT_QUANTITY,
+} = require("./config/shop");
 
 const app = express();
 
@@ -37,6 +40,7 @@ app.use(function (req, res, next) {
   res.locals.successMessages = req.flash("success");
   res.locals.errorMessages = req.flash("error");
   res.locals.freeShippingThreshold = FREE_SHIPPING_THRESHOLD;
+  res.locals.maxProductQuantity = MAX_PRODUCT_QUANTITY;
   next();
 });
 app.use("/", productsRouter);

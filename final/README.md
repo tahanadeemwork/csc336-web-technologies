@@ -1,118 +1,70 @@
-# Assignment 2: E-commerce Site (Static, Responsive Pages)
+# NOIR E-commerce Lab Final
 
-**Course:** CSC336 Web Technologies, Fall 2026
-**Student:** Taha Nadeem
-**Roll Number:** FA24-BCS-109
+**Student:** Taha Nadeem  
+**Registration number:** FA24-BCS-109
 
----
+## Personal numbers
 
-## Reference Site
+- **N:** 9
+- **P:** 12 products
+- **Q:** 7 units of one product at most
+- **T:** Rs. 900 free-shipping threshold
 
-- **Name:** Lama Retail
-- **URL:** https://pk.lamaretail.com/
+## Run the project
 
-Lama Retail is a Pakistani fashion brand with a live online store. I am using it as a realistic model for a product listing page, a product detail page and, in later assignments, a cart and checkout flow. I am not copying its code or images.
+Work from this `final/` folder. No files from another assignment folder are needed at runtime.
 
-### Homepage
+1. Copy `.env.example` to `.env`.
+2. Set `MONGO_URI` to your MongoDB connection string and set a private `SESSION_SECRET`.
+3. Run `npm install`.
+4. Run `npm run seed`.
+5. Run `npm start` and open `http://localhost:3000`.
 
-![Homepage of Lama Retail](screenshots/reference-homepage.png)
+`PORT` is optional and defaults to `3000`. Keep `.env` private; it is ignored by Git.
 
-### Other sections of the homepage
+## Routes
 
-**On Sale section (product grid with sale prices and badges)**
+- `GET /` — show products from MongoDB.
+- `GET /products/:id` — show one product or a styled 404.
+- `GET /cart` — show the session cart and server-calculated totals.
+- `POST /cart/add/:id` — add an in-stock product within quantity and stock limits.
+- `POST /cart/update/:id` — update quantity or remove the item with quantity zero.
+- `POST /cart/remove/:id` — remove one cart item.
+- `POST /cart/clear` — empty the cart.
+- Unknown URLs — render the styled 404 page.
 
-![Lama Retail On Sale section](screenshots/reference-sale.png)
+## Product images
 
-**Product row and footer (columns, newsletter signup, customer service)**
+Product cards and product details render each product's `image` path from this project's `public/images/` folder, following the single-image behavior used by Assignment 4. The eight existing product image files were copied into `final/`; the app does not load images from another assignment folder.
 
-![Lama Retail footer](screenshots/reference-footer.png)
+The images under `screenshots/reference/` are now captures of this final app (home, product, cart, and 404 pages), not external shop references. Checkout screenshots were removed because checkout is not part of this lab.
 
-### Other pages of the reference site (used as design references)
+## Files changed from the baseline copy
 
-**Product listing page** (filter and sort bar, 4-column grid)
+- `.env.example`, `.gitignore`, `README.md`
+- `app.js`, `package.json`, `package-lock.json`, `seed.js`
+- `config/shop.js`, `models/Product.js`
+- `routes/products.js`, `routes/cart.js`
+- `public/css/styles.css`
+- `public/images/camp-shirt.png`
+- `public/images/cotton-cap.png`
+- `public/images/cropped-pants.png`
+- `public/images/derby-shoes.png`
+- `public/images/knit-polo.png`
+- `public/images/printed-vest.png`
+- `public/images/product-back.png`
+- `public/images/product-detail.png`
+- `public/images/product-front.png`
+- `public/images/product-main.png`
+- `public/images/roll-neck.png`
+- `public/images/wide-trousers.png`
+- `views/index.ejs`, `views/product.ejs`, `views/cart.ejs`
+- `views/partials/header.ejs`, `views/partials/footer.ejs`
+- `views/errors/404.ejs`, `views/errors/500.ejs`
+- `screenshots/reference/listing-page.png`, `screenshots/reference/product-page.png`
+- Added `screenshots/reference/cart-page.png`, `screenshots/reference/product-not-found.png`, and `screenshots/reference/page-not-found.png`.
+- Removed the copied static `index.html` and `product.html`, and obsolete reference screenshots for the cart drawer and checkout.
 
-![Lama Retail listing page](screenshots/reference/listing-page.png)
+## AI tools used
 
-**Product detail page** (thumbnails, large image, size, quantity, Add to Cart)
-
-![Lama Retail product page](screenshots/reference/product-page.png)
-
-**Cart** (used in Assignment 3)
-
-![Lama Retail cart](screenshots/reference/cart-drawer.png)
-
-**Checkout** (used in Assignment 4)
-
-![Lama Retail checkout, contact and delivery](screenshots/reference/checkout-top.png)
-
-![Lama Retail checkout, payment](screenshots/reference/checkout-payment.png)
-
----
-
-## About This Project
-
-A static, responsive front page and product page for an e-commerce site, modeled on Lama Retail. This assignment covers layout, styling and responsiveness only. There is no JavaScript yet, so the cart icon and "Add to Cart" buttons do not work. They are added in Assignment 3.
-
-## Pages
-
-| File             | Description                                                                                                                      |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `index.html`     | Homepage and product listing: header with logo, navbar and cart icon, a responsive grid of 8 or more product cards, and a footer |
-| `product.html`   | Product detail page: larger image, name, price, description, quantity selector, "Add to Cart" button, and the same footer        |
-| `css/styles.css` | My own styles layered on top of Bootstrap                                                                                        |
-
-## Tech Used
-
-- HTML5
-- CSS3 (custom styles in `css/styles.css`)
-- **Bootstrap 5**, loaded from a CDN, used for:
-  - the responsive navbar (collapses into a menu button on small screens)
-  - the grid system (`row` and `col-*` classes) for the product cards and footer columns
-- No JavaScript written by me. Bootstrap's own script is used only for the navbar toggle.
-
-## Responsive Design
-
-The layout reflows at three widths:
-
-| Width                      | Layout                                                                                  |
-| -------------------------- | --------------------------------------------------------------------------------------- |
-| Phone (~375px)             | Product cards in 2 columns, navbar collapsed into a menu button, footer columns stacked |
-| Tablet (~768px)            | Product cards in 3 columns, footer in 2 columns                                         |
-| Desktop (1200px and above) | Product cards in 4 columns, full navbar, footer in 4 columns                            |
-
-## Folder Structure
-
-```
-assignment-2/
-├── index.html
-├── product.html
-├── README.md
-├── css/
-│   └── styles.css
-├── images/
-├── screenshots/
-│   ├── reference-homepage.png
-│   ├── reference-sale.png
-│   ├── reference-footer.png
-│   ├── desktop.png
-│   ├── tablet.png
-│   ├── phone.png
-│   └── reference/
-│       ├── listing-page.png
-│       ├── product-page.png
-│       ├── cart-drawer.png
-│       ├── checkout-top.png
-│       └── checkout-payment.png
-└── Assignment2_TahaNadeem_FA24-BCS-109.pdf
-```
-
-## How to Run
-
-1. Clone the repository and open the `assignment-2` folder in VS Code.
-2. Right-click `index.html` and choose **Open with Live Server**, or just open the file in a browser.
-3. Click a product (or open `product.html`) to see the detail page.
-
-## Notes
-
-- Product names, prices and images are placeholders modeled on the style of the reference site.
-- The same reference site is used in Assignments 3 and 4.
+Copilot SDK in VS Code.

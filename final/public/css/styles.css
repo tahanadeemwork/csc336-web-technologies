@@ -97,6 +97,10 @@ a:hover {
   max-width: 360px;
 }
 
+.cart-quantity {
+  width: 76px;
+}
+
 /* Tablet and larger screens: bigger hero text */
 @media (min-width: 768px) {
   .hero {

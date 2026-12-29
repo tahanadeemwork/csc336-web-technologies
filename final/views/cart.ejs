@@ -25,6 +25,7 @@
                 <th scope="col">Price</th>
                 <th scope="col">Quantity</th>
                 <th scope="col">Line total</th>
+                <th scope="col">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -37,8 +38,26 @@
                     </div>
                   </td>
                   <td>Rs. <%= item.product.price.toFixed(2) %></td>
-                  <td><%= item.qty %></td>
+                  <td>
+                    <form action="/cart/update/<%= item.product._id %>" method="post" class="d-flex gap-2">
+                      <input
+                        type="number"
+                        name="qty"
+                        class="form-control form-control-sm cart-quantity"
+                        value="<%= item.qty %>"
+                        min="0"
+                        max="<%= Math.min(maxProductQuantity, Math.floor(item.product.stock)) %>"
+                        aria-label="Quantity for <%= item.product.name %>"
+                      />
+                      <button type="submit" class="btn btn-outline-dark btn-sm">Update</button>
+                    </form>
+                  </td>
                   <td>Rs. <%= item.lineTotal.toFixed(2) %></td>
+                  <td>
+                    <form action="/cart/remove/<%= item.product._id %>" method="post">
+                      <button type="submit" class="btn btn-outline-dark btn-sm">Remove</button>
+                    </form>
+                  </td>
                 </tr>
               <% }); %>
             </tbody>
@@ -52,6 +71,9 @@
           <% } %>
           <p class="fw-bold">Grand total: Rs. <%= grandTotal.toFixed(2) %></p>
         </div>
+        <form action="/cart/clear" method="post" class="text-end">
+          <button type="submit" class="btn btn-outline-dark">Clear cart</button>
+        </form>
       <% } %>
     </main>
     <%- include("partials/footer") %>
