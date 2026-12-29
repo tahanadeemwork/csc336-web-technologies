@@ -1,0 +1,39 @@
+<div class="announcement bg-black text-white text-center py-2">
+  FREE SHIPPING ON ORDERS ABOVE RS. <%= typeof freeShippingThreshold === "number" ? freeShippingThreshold : 900 %>
+</div>
+<nav class="navbar navbar-expand-lg bg-white border-bottom">
+  <div class="container">
+    <a class="navbar-brand brand" href="/">NOIR</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNav"
+      aria-controls="mainNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="/">Woman</a></li>
+        <li class="nav-item"><a class="nav-link" href="/">Man</a></li>
+        <li class="nav-item"><a class="nav-link" href="/">Shoes</a></li>
+        <li class="nav-item"><a class="nav-link" href="/">Accessories</a></li>
+        <li class="nav-item"><a class="nav-link" href="/">Clearance</a></li>
+      </ul>
+      <a class="nav-link" href="/cart">Cart (<%= typeof cartCount === "number" ? cartCount : 0 %>)</a>
+    </div>
+  </div>
+</nav>
+<% if (typeof successMessages !== "undefined" && successMessages.length) { %>
+  <% successMessages.forEach(function (message) { %>
+    <div class="container pt-3"><div class="alert alert-success mb-0"><%= message %></div></div>
+  <% }); %>
+<% } %>
+<% if (typeof errorMessages !== "undefined" && errorMessages.length) { %>
+  <% errorMessages.forEach(function (message) { %>
+    <div class="container pt-3"><div class="alert alert-danger mb-0"><%= message %></div></div>
+  <% }); %>
+<% } %>
