@@ -15,7 +15,15 @@ app.use(express.urlencoded({ extended: false }));
 app.use("/", productsRouter);
 
 app.use(function (req, res) {
-  res.status(404).send("Page not found");
+  res.status(404).render("errors/404", { message: "Page not found" });
+});
+
+app.use(function (error, req, res, next) {
+  console.error(error);
+  if (res.headersSent) {
+    return next(error);
+  }
+  res.status(500).render("errors/500");
 });
 
 async function start() {

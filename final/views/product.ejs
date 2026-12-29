@@ -15,10 +15,10 @@
       <% } else { %>
         <div class="row g-4">
           <div class="col-12 col-md-6">
-            <img src="/<%= product.image %>" class="img-fluid" alt="<%= product.name %>" />
+            <img src="/<%= product.image %>" class="img-fluid w-100" alt="<%= product.name %>" />
           </div>
           <div class="col-12 col-md-6">
-            <h1 class="product-title"><%= product.name %></h1>
+            <h1 class="product-title"><%= product.name.toUpperCase() %></h1>
             <p class="price">Rs. <%= product.price.toFixed(2) %></p>
             <p><%= product.category %></p>
             <p><%= product.description %></p>

@@ -12,42 +12,50 @@ const products = [
     price: 6450,
     category: "tops",
     image: "images/camp-shirt.png",
-    description: "A relaxed short-sleeve camp shirt in breathable linen, with an open collar and a straight hem.",
+    description:
+      "A relaxed short-sleeve camp shirt in breathable linen, with an open collar and a straight hem. Easy to wear on its own or layered.",
   },
   {
     name: "Textured Knit Polo",
     price: 6450,
     category: "tops",
     image: "images/knit-polo.png",
-    description: "A soft knit polo with a subtle texture and a neat collar for smart, relaxed days.",
+    description:
+      "A soft knit polo with a subtle texture and a neat collar. Smart enough for the office, relaxed enough for the weekend.",
   },
   {
     name: "Essential Roll Neck",
     price: 6950,
     category: "tops",
     image: "images/roll-neck.png",
-    description: "A fine-gauge roll neck that layers under jackets or stands alone, warm without being bulky.",
+    description:
+      "A fine-gauge roll neck that layers under jackets or stands alone. Warm without being bulky.",
   },
   {
     name: "Pleated Wide Trousers",
     price: 2780,
+    oldPrice: 6950,
     category: "bottoms",
     image: "images/wide-trousers.png",
-    description: "Wide-leg trousers with front pleats and a high waist for a comfortable, clean line.",
+    description:
+      "Wide-leg trousers with front pleats and a high waist. A comfortable fit with a clean line.",
   },
   {
     name: "Cotton Baseball Cap",
     price: 3950,
     category: "accessories",
     image: "images/cotton-cap.png",
-    description: "A washed cotton cap with a curved brim and an adjustable strap.",
+    description:
+      "A washed cotton cap with a curved brim and an adjustable strap. One size fits most.",
   },
   {
     name: "Printed Sleeveless Vest",
     price: 2980,
+    oldPrice: 7450,
     category: "tops",
     image: "images/printed-vest.png",
-    description: "A lightweight sleeveless vest with an all-over print, designed for easy layering.",
+    description:
+      "A lightweight sleeveless vest with an all-over print. Wear it open over a plain tee.",
   },
   {
     name: "Herringbone Cropped Pants",
@@ -67,28 +75,28 @@ const products = [
     name: "Cotton Poplin Shirt",
     price: 5250,
     category: "tops",
-    image: "images/product-front.png",
+    image: "images/camp-shirt.png",
     description: "A crisp cotton poplin shirt with a relaxed fit and a button-front closure.",
   },
   {
     name: "Everyday Knit Sweater",
     price: 7250,
     category: "tops",
-    image: "images/product-main.png",
+    image: "images/knit-polo.png",
     description: "A soft everyday knit with a simple silhouette that works well for layering.",
   },
   {
     name: "Tailored Ankle Trousers",
     price: 6150,
     category: "bottoms",
-    image: "images/product-back.png",
+    image: "images/cropped-pants.png",
     description: "Tailored ankle-length trousers with a neat profile and comfortable waistband.",
   },
   {
     name: "Textured Leather Belt",
     price: 2450,
     category: "accessories",
-    image: "images/product-detail.png",
+    image: "images/cotton-cap.png",
     description: "A versatile leather belt with a subtle texture and a polished metal buckle.",
   },
 ];

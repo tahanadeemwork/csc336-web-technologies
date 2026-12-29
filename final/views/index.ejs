@@ -27,7 +27,15 @@
                 </a>
                 <div class="card-body text-center px-0">
                   <h3 class="product-name"><a href="/products/<%= product._id %>"><%= product.name %></a></h3>
-                  <p class="price">Rs. <%= product.price.toFixed(2) %></p>
+                  <% if (product.oldPrice) { %>
+                    <p class="price">
+                      <span class="badge text-bg-dark"><%= Math.round((1 - product.price / product.oldPrice) * 100) %>% OFF</span>
+                      <s>Rs. <%= product.oldPrice.toFixed(2) %></s>
+                      Rs. <%= product.price.toFixed(2) %>
+                    </p>
+                  <% } else { %>
+                    <p class="price">Rs. <%= product.price.toFixed(2) %></p>
+                  <% } %>
                   <button type="button" class="btn btn-outline-dark btn-sm w-100">ADD TO CART</button>
                 </div>
               </div>
