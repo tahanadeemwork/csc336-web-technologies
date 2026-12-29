@@ -44,6 +44,7 @@ The images under `screenshots/reference/` are now captures of this final app (ho
 - `.env.example`, `.gitignore`, `README.md`
 - `app.js`, `package.json`, `package-lock.json`, `seed.js`
 - `config/shop.js`, `models/Product.js`
+- `middleware/requestLogger.js`
 - `routes/products.js`, `routes/cart.js`
 - `public/css/styles.css`
 - `public/images/camp-shirt.png`

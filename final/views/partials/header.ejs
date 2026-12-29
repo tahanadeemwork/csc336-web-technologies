@@ -23,17 +23,19 @@
         <li class="nav-item"><a class="nav-link" href="/">Accessories</a></li>
         <li class="nav-item"><a class="nav-link" href="/">Clearance</a></li>
       </ul>
-      <a class="nav-link" href="/cart">Cart (<%= typeof cartCount === "number" ? cartCount : 0 %>)</a>
+      <a class="nav-link" href="/cart">
+        Cart <span class="badge text-bg-dark"><%= typeof cartCount === "number" ? cartCount : 0 %></span>
+      </a>
     </div>
   </div>
 </nav>
-<% if (typeof successMessages !== "undefined" && successMessages.length) { %>
-  <% successMessages.forEach(function (message) { %>
+<% if (flash && flash.success.length) { %>
+  <% flash.success.forEach(function (message) { %>
     <div class="container pt-3"><div class="alert alert-success mb-0"><%= message %></div></div>
   <% }); %>
 <% } %>
-<% if (typeof errorMessages !== "undefined" && errorMessages.length) { %>
-  <% errorMessages.forEach(function (message) { %>
+<% if (flash && flash.error.length) { %>
+  <% flash.error.forEach(function (message) { %>
     <div class="container pt-3"><div class="alert alert-danger mb-0"><%= message %></div></div>
   <% }); %>
 <% } %>

@@ -5,6 +5,7 @@ const path = require("path");
 const mongoose = require("mongoose");
 const session = require("express-session");
 const flash = require("connect-flash");
+const requestLogger = require("./middleware/requestLogger");
 const productsRouter = require("./routes/products");
 const cartRouter = require("./routes/cart");
 const {
@@ -17,6 +18,7 @@ const app = express();
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
+app.use(requestLogger);
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: false }));
 app.use(
@@ -37,8 +39,10 @@ app.use(function (req, res, next) {
   res.locals.cartCount = cart.reduce(function (total, item) {
     return total + (Number.isSafeInteger(item.qty) && item.qty > 0 ? item.qty : 0);
   }, 0);
-  res.locals.successMessages = req.flash("success");
-  res.locals.errorMessages = req.flash("error");
+  res.locals.flash = {
+    success: req.flash("success"),
+    error: req.flash("error"),
+  };
   res.locals.freeShippingThreshold = FREE_SHIPPING_THRESHOLD;
   res.locals.maxProductQuantity = MAX_PRODUCT_QUANTITY;
   next();
